@@ -570,41 +570,6 @@ if events then
 end
 
 -- timed by /zq perf
--- ZDungeon (companion addon): how long it takes to get to a map point from
--- where you stand, the legs of the way there, and the flight masters in the
--- zones on the way that you have not visited yet. Returns nil when there is
--- no way (you are inside an instance, or the point is unknown).
---   RXPGuides.TravelEstimate(uiMapId, x, y, title) -> {secs, legs = {{kind, text}}, newFlights = {name}}
-function tv.Estimate(map, x, y, title)
-    if not (map and x and y and HBD.GetWorldCoordinatesFromZone) then return end
-    local tx, ty, tinst = HBD:GetWorldCoordinatesFromZone(x / 100, y / 100, map)
-    local px, py, pinst = HBD:GetPlayerWorldPosition()
-    local _, _, pmap = HBD:GetPlayerZonePosition()
-    if not (tx and px) then return end
-    Build()
-    local from = {wx = px, wy = py, inst = pinst, zones = {[pmap or 0] = true}, name = L("you"), kind = "you"}
-    local to = {wx = tx, wy = ty, inst = tinst, zones = {[map] = true}, name = title, kind = "target", map = map}
-    local path, secs = Search(from, to)
-    if not path then return end
-    local out = {secs = secs, legs = {}, newFlights = {}}
-    for _, leg in ipairs(Legs(path, to)) do
-        out.legs[#out.legs + 1] = {kind = leg.kind, text = leg.text}
-    end
-    local zones = {}
-    for _, step in ipairs(path) do
-        for z in pairs(step.node.zones) do zones[z] = true end
-    end
-    for id, n in pairs(tv.fps or {}) do
-        if not KnownFp(id) then
-            for z in pairs(n.zones) do
-                if zones[z] then out.newFlights[#out.newFlights + 1] = n.name break end
-            end
-        end
-    end
-    table.sort(out.newFlights)
-    return out
-end
-_G.RXPGuides.TravelEstimate = function(...) return tv.Estimate(...) end
 
 local Wrap = addon.perf and addon.perf.Wrap
 if Wrap then

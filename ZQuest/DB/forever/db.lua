@@ -34,12 +34,14 @@ end
 -- group names, so the names must not be translated. (On a German, Spanish or
 -- Chinese client the translated name matched no guide: no guide loaded and
 -- Smart start found nothing.)
+-- ZQuest 1.8.0: the leveling guides are OpenXP 2's 1-60 routes, from the
+-- ZQuest_OpenXP2 addon.
 if faction == "Horde" then
-    addon.defaultGroup = "RestedXP Forever Guide (H)"
-    addon.defaultGroupHC = "RestedXP Forever Guide (H)"
+    addon.defaultGroup = "OpenXP 2 Leveling (H)"
+    addon.defaultGroupHC = "OpenXP 2 Leveling (H)"
 elseif faction == "Alliance" then
-    addon.defaultGroup = "RestedXP Forever Guide (A)"
-    addon.defaultGroupHC = "RestedXP Forever Guide (A)"
+    addon.defaultGroup = "OpenXP 2 Leveling (A)"
+    addon.defaultGroupHC = "OpenXP 2 Leveling (A)"
 end
 
 

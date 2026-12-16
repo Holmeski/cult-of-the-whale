@@ -62,4 +62,12 @@ addon.GuideNames =
     [L"RestedXP Speedrun Guide (H)"] = "ZQuest Horde",
     ["RestedXP Forever Dungeon Guide (A)"] = "ZQuest Dungeons (A)",
     ["RestedXP Forever Dungeon Guide (H)"] = "ZQuest Dungeons (H)",
+    -- ZQuest 1.8.0: OpenXP 2's guides (ZQuest_OpenXP2 addon)
+    ["OpenXP 2 Leveling (A)"] = "ZQuest Alliance 1-60",
+    ["OpenXP 2 Leveling (H)"] = "ZQuest Horde 1-60",
+    ["OpenXP 2 Dungeon Quests"] = "ZQuest Dungeon Quests",
+    ["OpenXP 2 Dungeon Runs (A)"] = "ZQuest Dungeon Runs (A)",
+    ["OpenXP 2 Dungeon Runs (H)"] = "ZQuest Dungeon Runs (H)",
+    ["OpenXP 2 New Zones (A)"] = "ZQuest New Zones (A)",
+    ["OpenXP 2 New Zones (H)"] = "ZQuest New Zones (H)",
 }

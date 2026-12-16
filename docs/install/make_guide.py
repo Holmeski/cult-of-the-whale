@@ -105,7 +105,7 @@ def folder(x, y, label, color="#e7b84b", w=118, sub=None):
     s = ('<path d="M{x},{y} h{t} l12,12 h{r} v{h} h-{w} Z" fill="{c}"/>'
          '<rect x="{x}" y="{y2}" width="{w}" height="{h2}" rx="6" fill="{c}" stroke="#00000033"/>').format(
         x=x, y=y, t=w * 0.36, r=w * 0.64 - 12, h=70, w=w, c=color, y2=y + 14, h2=62)
-    s += '<text x="%s" y="%s" text-anchor="middle" font-family="%s" font-size="16" font-weight="700" fill="#2a1a10">%s</text>' % (x + w / 2, y + 51, FONT, esc(label))
+    s += '<text x="%s" y="%s" text-anchor="middle" font-family="%s" font-size="%d" font-weight="700" fill="#2a1a10">%s</text>' % (x + w / 2, y + 51, FONT, min(16, int((w - 14) / (0.62 * len(label)))), esc(label))
     if sub:
         s += '<text x="%s" y="%s" text-anchor="middle" font-family="%s" font-size="13" fill="%s">%s</text>' % (x + w / 2, y + 98, FONT, MUTED, esc(sub))
     return s
@@ -150,7 +150,7 @@ def panel(name, number, title, says, art, mood="grin", arm="point", alt=""):
 # ---- 0: hello ----------------------------------------------------------------
 art = (text(350, 130, "Two addons. Six steps.", 34, INK, "800")
        + text(350, 172, "No fire required. (He will offer anyway.)", 20, MUTED)
-       + folder(360, 215, "ZQuest", sub="leveling guide") + folder(520, 215, "ZDungeon", sub="dungeon planner"))
+       + folder(360, 215, "ZQuest", sub="leveling guide") + folder(520, 215, "ZQuest_OpenXP2", sub="the guides"))
 panel("0-hello.svg", None, "Raistlin's install guide",
       wrap("Hi! I'm Raistlin. I'm dead, I'm a mage, and I have never started a fire on purpose.", 30), art, "grin", "up",
       "Raistlin, a skeleton mage with a burning hat, introduces the two addons")
@@ -206,25 +206,25 @@ def small(x, y, label):
     return '<g transform="translate(%d,%d) scale(0.8)">%s</g>' % (x, y, folder(0, 0, label, w=132))
 
 
-art = (small(346, 136, "ZQuest") + small(346, 232, "ZDungeon")
+art = (small(346, 136, "ZQuest") + small(346, 232, "ZQuest_OpenXP2")
        + arrow(466, 222, 540, 222)
        + '<rect x="556" y="150" width="150" height="150" rx="14" fill="#2d2438" stroke="%s" stroke-width="3"/>' % FIRE2
        + folder(572, 176, "AddOns", "#f0c869", 118)
        + text(631, 290, "drag them in", 16, FIRE1, "700", "middle")
        + '<rect x="728" y="104" width="196" height="112" rx="12" fill="#1f3326"/>'
        + text(744, 132, "✓  Right", 19, "#6ee787", "800")
-       + text(744, 160, "AddOns", 16, INK, "600", mono=True) + text(760, 182, "└ ZDungeon", 16, INK, mono=True) + text(776, 204, "└ ZDungeon.toc", 14, MUTED, mono=True)
+       + text(744, 160, "AddOns", 16, INK, "600", mono=True) + text(760, 182, "└ ZQuest", 16, INK, mono=True) + text(776, 204, "└ ZQuest.toc", 14, MUTED, mono=True)
        + '<rect x="728" y="228" width="196" height="122" rx="12" fill="#3a1d1d"/>'
        + text(744, 256, "✗  Wrong", 19, "#ff8f80", "800")
-       + text(744, 284, "AddOns", 16, INK, "600", mono=True) + text(760, 306, "└ cult-of-the-whale", 14, INK, mono=True) + text(776, 328, "└ ZDungeon", 15, MUTED, mono=True))
+       + text(744, 284, "AddOns", 16, INK, "600", mono=True) + text(760, 306, "└ cult-of-the-whale", 14, INK, mono=True) + text(776, 328, "└ ZQuest", 15, MUTED, mono=True))
 panel("4-copy.svg", 4, "Drag the two folders in",
       wrap("Just these two. Not the big folder they came in. The game can't see a folder in a folder. I can't either. No eyes.", 31), art, "oh", "point",
-      "Step 4: drag ZQuest and ZDungeon straight into AddOns, not the outer folder they came in")
+      "Step 4: drag ZQuest and ZQuest_OpenXP2 straight into AddOns, not the outer folder they came in")
 
 # ---- 5: enable ---------------------------------------------------------------
 art = ('<rect x="356" y="104" width="330" height="236" rx="12" fill="#2d2438" stroke="#4b3d5c"/>'
        + text(376, 136, "AddOns", 20, INK, "800"))
-for i, n in enumerate(("ZQuest", "ZDungeon")):
+for i, n in enumerate(("ZQuest", "ZQuest: OpenXP 2 Guides")):
     yy = 172 + i * 64
     art += '<rect x="376" y="%d" width="30" height="30" rx="6" fill="%s"/>' % (yy, FIRE2)
     art += '<path d="M%d,%d l7,8 l12,-15" fill="none" stroke="#1b1220" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' % (382, yy + 15)
@@ -234,17 +234,19 @@ art += (text(712, 150, "1. Close the game", 18, INK, "600") + text(712, 180, "  
         + text(712, 302, "3. Tick both.", 18, FIRE1, "800"))
 panel("5-enable.svg", 5, "Switch them on",
       wrap("Restart the game, click AddOns on the character screen, and tick the boxes. Ticking is like lighting a tiny candle. Allegedly.", 31), art, "grin", "up",
-      "Step 5: restart the game, click AddOns on the character screen and tick ZQuest and ZDungeon")
+      "Step 5: restart the game, click AddOns on the character screen and tick ZQuest and ZQuest: OpenXP 2 Guides")
 
 # ---- 6: done -----------------------------------------------------------------
-art = text(350, 118, "Type one of these in chat and press Enter:", 19, MUTED)
-for i, (cmd, what) in enumerate((("/zq", "ZQuest: your leveling guide"), ("/zd", "ZDungeon: dungeon quests, gear, travel"))):
+art = text(350, 118, "Type this in chat and press Enter:", 19, MUTED)
+for i, (cmd, what) in enumerate((("/zq", "ZQuest: your leveling guide"),)):
     yy = 156 + i * 76
     art += '<rect x="356" y="%d" width="110" height="46" rx="8" fill="#0f0b14" stroke="%s" stroke-width="2"/>' % (yy, FIRE2)
     art += text(411, yy + 31, cmd, 24, FIRE1, "800", "middle", mono=True)
     art += text(486, yy + 31, what, 20, INK, "600")
+art += text(356, 260, "The guides (1-60, dungeons, new zones) are in", 18, INK, "600")
+art += text(356, 288, "its guide menu. Smart start finds your place.", 18, INK, "600")
 art += text(350, 344, "Nothing shows up? Go back to step 4. It is always step 4.", 17, MUTED)
 panel("6-done.svg", 6, "You're done!",
       wrap("That's it! Now if you'll excuse me, something is on fire. It's me. It's fine.", 30), art, "grin", "thumb",
-      "Step 6: type /zq or /zd in chat to open each addon")
+      "Step 6: type /zq in chat to open your guide")
 print("ok")

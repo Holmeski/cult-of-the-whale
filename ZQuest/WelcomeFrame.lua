@@ -14,6 +14,16 @@ addon.openxpVersion = OPENXP_VERSION
 -- Newest first. Each entry: version, date, list of changes.
 local CHANGELOG = {
     {
+        version = "1.8.0",
+        date = "December 2026",
+        changes = {
+            "The leveling guides are now OpenXP 2's routes, 1 to 60 for both factions (Zephra's Isle included), with OpenXP 2's dungeon quest guides, full dungeon run guides and the new zones (Mount Hyjal, Riverglades, Shen'dralas, Zephra's Isle)",
+            "These guides come in a second addon, ZQuest: OpenXP 2 Guides (the ZQuest_OpenXP2 folder). Keep it ticked on the AddOns screen next to ZQuest",
+            "The older ZQuest 1-22 and 21-60 routes and ZQuest's own dungeon guides were removed. Pick a guide again from the menu, or let Smart start find your place",
+            "ZDungeon was retired, and the Quests and Dungeons tabs above the guide card are gone",
+        },
+    },
+    {
         version = "1.7.7",
         date = "November 2026",
         changes = {

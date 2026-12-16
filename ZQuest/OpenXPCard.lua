@@ -1165,17 +1165,11 @@ end
 
 -- XP for a quest at your level now: xp, whether it is an estimate, and the
 -- full amount before the cut for outleveling it (when known). Asked in
--- order: a companion addon (ZDungeon learns from your hand-ins how the
--- game lists XP), Questie's numbers seen in Forever, then the game's own.
+-- order: Questie's numbers seen in Forever, then the game's own.
 function card.QuestXP(id)
     if not id then return end
     local maxLevel = GetMaxPlayerLevel and GetMaxPlayerLevel() or 60
     if (UnitLevel and UnitLevel("player") or 1) >= maxLevel then return end
-    local api = _G.RXPGuides
-    if api and type(api.QuestXP) == "function" then
-        local ok, xp, est, full = pcall(api.QuestXP, id)
-        if ok and type(xp) == "number" and xp > 0 then return xp, est, full end
-    end
     local xp, full
     pcall(function()
         local mod = _G.QuestieLoader and _G.QuestieLoader:ImportModule("QuestXP")
@@ -3264,118 +3258,6 @@ do
     end
 end
 
----------------------------------------------------------------------------
--- Tabs above the card: Quests | Dungeons
---
--- A companion addon (ZDungeon) can put its own guides on this card. It
--- registers them in a guide group of its own and sets
---   RXPGuides.DungeonTab = {group = "<its guide group>", Open = function() end}
--- The Dungeons tab calls Open (which loads one of its guides, or lets the
--- player pick a dungeon); the Quests tab goes back to the leveling guide
--- that was up before. Without a provider the tabs never show.
----------------------------------------------------------------------------
-do
-    local tabs = CreateFrame("Frame", nil, f)
-    tabs:SetPoint("BOTTOMLEFT", f, "TOPLEFT", 0, -1)
-    tabs:SetSize(180, 20)
-    tabs:Hide()
-    card.tabs = tabs
-
-    local function Provider()
-        local api = _G.RXPGuides
-        local p = api and api.DungeonTab
-        return type(p) == "table" and p.group and p or nil
-    end
-
-    local function MakeTab(text, x, tip, onClick)
-        local b = CreateFrame("Button", nil, tabs, "BackdropTemplate")
-        b:SetSize(86, 20)
-        b:SetPoint("BOTTOMLEFT", x, 0)
-        b:SetBackdrop({bgFile = WHITE, edgeFile = WHITE, edgeSize = 1,
-                       insets = {left = 1, right = 1, top = 1, bottom = 1}})
-        b.label = b:CreateFontString(nil, "OVERLAY")
-        b.label:SetPoint("CENTER", 0, 0)
-        FixedFont(b.label, 11)
-        b.label:SetText(text)
-        b:SetScript("OnClick", onClick)
-        b:SetScript("OnEnter", function(self)
-            GameTooltip:SetOwner(self, "ANCHOR_TOP")
-            GameTooltip:SetText(tip, 1, 1, 1)
-            GameTooltip:Show()
-        end)
-        b:SetScript("OnLeave", function() GameTooltip:Hide() end)
-        return b
-    end
-
-    local function Style(b, active)
-        if active then
-            b:SetBackdropColor(unpack(C.bg))
-            b:SetBackdropBorderColor(C.blue[1], C.blue[2], C.blue[3], 1)
-            b.label:SetTextColor(unpack(C.text))
-        else
-            b:SetBackdropColor(C.bg[1], C.bg[2], C.bg[3], 0.6)
-            b:SetBackdropBorderColor(unpack(C.border))
-            b.label:SetTextColor(unpack(C.dim))
-        end
-    end
-
-    local questTab = MakeTab(L("Quests"), 0, L("Your leveling guide"), function()
-        local p, g = Provider(), addon.currentGuide
-        if not (p and g and g.group == p.group) then return end
-        local last = ZQCData and ZQCData.zqQuestGuide
-        local target = last and addon.GetGuideTable(last[1], last[2])
-        if target then
-            addon:LoadGuide(target)
-        elseif addon.smartStart and addon.smartStart.Run then
-            addon.smartStart.Run()
-        end
-    end)
-    -- On the Dungeons tab already, the same tab reads "Change dungeon" and
-    -- opens the provider's dungeon chooser (Pick) instead.
-    local dungeonTab = MakeTab(L("Dungeons"), 88, L("Dungeon guides and where to go next"), function()
-        local p = Provider()
-        if not p then return end
-        local g = addon.currentGuide
-        if g and g.group == p.group and p.Pick then
-            pcall(p.Pick)
-        elseif p.Open then
-            pcall(p.Open)
-        end
-    end)
-    dungeonTab:SetScript("OnEnter", function(self)
-        local p, g = Provider(), addon.currentGuide
-        GameTooltip:SetOwner(self, "ANCHOR_TOP")
-        if p and g and g.group == p.group and p.Pick then
-            GameTooltip:SetText(L("Pick a different dungeon"), 1, 1, 1)
-            GameTooltip:AddLine(L("Shows the dungeons for your level. Press Start guide on the one you want."), 0.8, 0.8, 0.8, true)
-        else
-            GameTooltip:SetText(L("Dungeon guides and where to go next"), 1, 1, 1)
-        end
-        GameTooltip:Show()
-    end)
-
-    function card.UpdateTabs()
-        local p = Provider()
-        if not p or not f:IsShown() then
-            tabs:Hide()
-            return
-        end
-        local g = addon.currentGuide
-        local onDungeon = g and g.group == p.group or false
-        -- remember the leveling guide to come back to
-        if g and not onDungeon and not g.empty and g.group and g.name and ZQCData then
-            ZQCData.zqQuestGuide = {g.group, g.name}
-        end
-        Style(questTab, not onDungeon)
-        Style(dungeonTab, onDungeon)
-        dungeonTab.label:SetText((onDungeon and p.Pick) and L("Change dungeon") or L("Dungeons"))
-        tabs:Show()
-    end
-
-    if C_Timer and C_Timer.NewTicker then
-        C_Timer.NewTicker(1, function() pcall(card.UpdateTabs) end)
-    end
-end
 
 ---------------------------------------------------------------------------
 -- Find button: always on the card, above its top right corner.
@@ -3790,7 +3672,7 @@ do
             btn:SetScale(f:GetScale())
             scale = btn:GetEffectiveScale()
         end
-        local tabs = card.tabs and card.tabs:IsShown() and 178 or 0
+        local tabs = 0
         local w = math.min(W_MAX, f:GetWidth() - tabs)
         local lift = 0
         if w < W_MIN then -- narrow card: go above the tabs

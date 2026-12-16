@@ -12,14 +12,15 @@ endorsed by RestedXP. Like the original, ZQuest is free and non-commercial, and 
 2. Rename the unzipped folder to exactly `ZQuest`.
 3. Move it into your WoW Forever AddOns folder, for example
    `World of Warcraft\_classic_era_\Interface\AddOns\ZQuest` (use the folder for the Forever client).
-4. Disable **RestedXP Guides** and **OpenXP** if you have them installed. Both addons share some internal names, so they shouldn't run at the same time.
-5. Start the game, enable ZQuest on the character select AddOns screen, and log in.
+4. Also copy the `ZQuest_OpenXP2` folder (the guides) into the same AddOns folder.
+5. Disable **RestedXP Guides** and **OpenXP** in game if you have them installed, so two guides don't run at once. (OpenXP can stay in the AddOns folder.)
+6. Start the game, enable ZQuest and ZQuest: OpenXP 2 Guides on the character select AddOns screen, and log in.
 
 See [NOTICE.md](NOTICE.md) for attribution and the list of changes from RestedXP Guides.
 
 ## Features
 
-- Step-by-step routes from level 1 for every Alliance and Horde starting zone, through to 60, plus dungeon guides.
+- Step-by-step routes from level 1 for every Alliance and Horde starting zone, through to 60, plus dungeon quest guides, full dungeon run guides and the new Forever zones. Since 1.8.0 these are OpenXP 2's guides, in the `ZQuest_OpenXP2` addon.
 - Quest auto-detection: pickups, turn-ins, kills, items, trainers and flight paths tick off on their own.
 - Waypoint arrow with distance. It turns green when you arrive.
 - Map and minimap pins with the ! and ? quest icons and step numbers.

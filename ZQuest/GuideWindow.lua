@@ -2614,29 +2614,30 @@ end
 -- Every race's starter guides are listed, not just your own race's (the
 -- engine files the others under "unused guides" and hides them).
 -- Inside each list, guides go by starting level, then route order.
+-- ZQuest 1.8.0: the OpenXP 2 starter guides are listed after the older names
 local STARTER_RACES = {
     Alliance = {
         {label = "Human", tag = "Human", guides = {
-            "1-6 Northshire", "6-11 Elwynn Forest", "11-13 Loch Modan"}},
+            "1-6 Northshire", "6-11 Elwynn Forest", "11-13 Loch Modan", "1-11 Elwynn Forest"}},
         {label = "Dwarf & Gnome", tag = "Dwarf/Gnome", guides = {
             "1-5 Coldridge Valley", "5-11 Dun Morogh",
             "11-12 Elwynn (Dwarf/Gnome)", "12-14 Loch Modan (Dwarf/Gnome)",
-            "11-13 Loch Modan (Hunter)"}},
+            "11-13 Loch Modan (Hunter)", "1-14 Dun Morogh"}},
         {label = "Night Elf", tag = "NightElf", guides = {
-            "1-6 Shadowglen", "6-11 Teldrassil"}},
+            "1-6 Shadowglen", "6-11 Teldrassil", "1-12 Teldrassil", "12-14 Darkshore"}},
         {label = "Skyborne", tag = "Skyborne", guides = {
-            "1-9 Zephras Isle", "9-13 Zephras Isle"}},
+            "1-9 Zephras Isle", "9-13 Zephras Isle", "1-14 Zephras Isle"}},
     },
     Horde = {
         {label = "Orc & Troll", tag = "Orc/Troll", guides = {
             "1-6 Durotar", "6-10 Durotar", "10-12 Durotar",
-            "10-12 Tirisfal (Orc/Troll)"}},
+            "10-12 Tirisfal (Orc/Troll)", "1-12 Durotar"}},
         {label = "Undead", tag = "Undead", guides = {
-            "1-6 Tirisfal Glades", "6-12 Tirisfal Glades"}},
+            "1-6 Tirisfal Glades", "6-12 Tirisfal Glades", "1-13 Tirisfal Glades"}},
         {label = "Tauren", tag = "Tauren", guides = {
-            "1-6 Mulgore", "6-12 Mulgore"}},
+            "1-6 Mulgore", "6-12 Mulgore", "1-12 Mulgore"}},
         {label = "Skyborne", tag = "Skyborne", guides = {
-            "1-9 Zephras Isle", "9-13 Zephras Isle"}},
+            "1-9 Zephras Isle", "9-13 Zephras Isle", "1-14 Zephras Isle"}},
     },
 }
 addon.starterRaces = STARTER_RACES
@@ -2778,7 +2779,7 @@ function RXPFrame:GenerateMenuTable(menu)
     -- ZQuest: the leveling guides (ZQuest Alliance/Horde) come before dungeons
     local function GroupWeight(g)
         local w = addon.guideList[g].weight_ or 0
-        if g:find("Forever Guide %([AH]%)") then w = w + 1000 end
+        if g:find("Forever Guide %([AH]%)") or g:find("Leveling %([AH]%)") then w = w + 1000 end
         return w
     end
     local sortfunc = function(g1,g2)
@@ -2849,8 +2850,8 @@ function RXPFrame:GenerateMenuTable(menu)
         local guides = addon.GetActiveGuidesInGroup(group)
         local subgroups = addon.GetGuideSubgroups(guides)
         -- ZQuest: faction guide menus are laid out by level (see BuildLevelMenu)
-        local faction = group:find("Forever Guide %(A%)") and "Alliance" or
-                            group:find("Forever Guide %(H%)") and "Horde"
+        local faction = (group:find("Forever Guide %(A%)") or group:find("Leveling %(A%)")) and "Alliance" or
+                            (group:find("Forever Guide %(H%)") or group:find("Leveling %(H%)")) and "Horde"
         local levelEntries = faction and {}
         local function LevelEntry(guide, subitem)
             local identity = guide.group .. "||" .. guide.name

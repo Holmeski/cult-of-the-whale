@@ -50,3 +50,13 @@ They are free to bundle, but the fonts themselves are not under CC BY-NC-SA.
 - Roboto: Copyright 2011 The Roboto Project Authors. Static Regular instance, cut down to Latin, Greek and Cyrillic.
 - Noto Sans: Copyright 2022 The Noto Project Authors. Static Regular instance, cut down to Latin, Greek and Cyrillic.
 - Fira Sans: Copyright 2012-2015 The Mozilla Foundation and Telefonica S.A. Cut down to Latin, Greek and Cyrillic.
+
+## ZQuest 1.8.0
+
+- The leveling and dungeon guides now come from OpenXP 2, in the separate GPL-licensed addon `ZQuest_OpenXP2`
+  (see its `NOTICE.md`). ZQuest itself no longer ships leveling or dungeon guides; it keeps the Collectibles guide.
+- Removed the older guides in `Guides/forever/` (RestedXP-based 1-22 routes) and `Guides/openxp/` (21-60 routes and
+  dungeon guides). They remain in the repository's history.
+- The default guide group, the guide menu's order and its by-level layout now use OpenXP 2's leveling groups.
+- Removed the ZDungeon hooks (the card's Quests/Dungeons tabs, the outside arrow target, travel estimates, dungeon
+  guide lookups and outside quest XP) along with the ZDungeon addon.

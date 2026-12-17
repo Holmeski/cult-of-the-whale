@@ -15,9 +15,10 @@ RXPGuides.RegisterGuide([[
 #forever
 #version 1
 << Horde
-#group OpenXP 2 New Zones (H)
+#group OpenXP 2 Leveling (H)
 #subgroup 55-60
 #name 55-60 Mount Hyjal
+#next 57-59 Silithus, Western Plaguelands & Eastern Plaguelands
 
 step
     >>Talk to |cRXP_FRIENDLY_Thark Gorax|r

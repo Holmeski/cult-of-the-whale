@@ -19,6 +19,7 @@ It is a separate work from ZQuest and keeps OpenXP's license.
   zone, group quest). Two conditions have no ZQuest equivalent and are left out: where the Hearthstone is set
   (6 steps) and whether the Ironforge flight path is known (2 steps).
 - "Finish this quest" goals track the quest's first objective.
+- OpenXP's new-zone guides (Riverglades, Shen'dralas, Mount Hyjal) are linked into the 1-60 leveling routes; its separate Zephra's Isle zone guide is left out because the leveling route already covers it.
 - Guide groups are renamed "OpenXP 2 ..." so they don't clash with ZQuest's names.
 - OpenXP's walking-path data (OpenXP_Nav) and its guide engine are not included; ZQuest uses its own arrow and travel paths.
 

@@ -15,9 +15,10 @@ RXPGuides.RegisterGuide([[
 #forever
 #version 1
 << Alliance
-#group OpenXP 2 New Zones (A)
+#group OpenXP 2 Leveling (A)
 #subgroup 41-45
 #name 41-45 Shen'dralas
+#next 43-43 Badlands & The Hinterlands
 
 step
     >>Use the Shen'dralar Pylon

@@ -221,6 +221,62 @@ def convert_file(path):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     open(dst, 'w', encoding='utf-8', newline='\n').write('\n'.join(head) + '\n\n' + '\n'.join(body))
     return rel.replace('\\', '/')
+
+# ---------------------------------------------------------------------------
+# New zones woven into the 1-60 routes (asked for by Adam, December 2026).
+# OpenXP keeps its new-zone guides (SoupEngine Zones) apart from its leveling
+# route. Here each one joins its faction's leveling group and is linked into
+# the #next chain after the first route guide that ends at or above the zone's
+# middle level; the route then carries on where it left off. Zephra's Isle is
+# left out: the 1-60 route already starts Skyborne there.
+SKIP_FILES = ('SoupZone-ZephrasIsle.lua',)
+def _levels(name):
+    m = re.match(r'(\d+)-(\d+) ', name)
+    return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+def weave_new_zones():
+    for fac, short in (('Horde', 'H'), ('Alliance', 'A')):
+        lev_path = os.path.join(DST, 'Leveling', fac, 'PoleStar-01-60.lua')
+        lev = open(lev_path, encoding='utf-8').read()
+        chain = []  # (name, next) of the shared route, in file order
+        for blk in re.findall(r'RegisterGuide\(\[\[(.*?)\]\]\)', lev, re.S):
+            n = re.search(r'^#name (.*)$', blk, re.M).group(1)
+            x = re.search(r'^#next (.*)$', blk, re.M)
+            chain.append((n, x.group(1) if x else None))
+        zones = []
+        for path in sorted(glob.glob(os.path.join(DST, 'SoupEngine', fac, 'SoupZone-*.lua'))):
+            if os.path.basename(path) in SKIP_FILES:
+                continue
+            z = open(path, encoding='utf-8').read()
+            name = re.search(r'^#name (.*)$', z, re.M).group(1)
+            a, b = _levels(name)
+            mid = (a + b) // 2
+            after = next((n for n, x in chain if _levels(n)[0] > 14 and _levels(n)[1] >= mid), None)
+            if not after:
+                continue
+            zones.append((after, a, name, path))
+        zones.sort(key=lambda t: ([n for n, _ in chain].index(t[0]), t[1]))
+        by_after = collections.OrderedDict()
+        for after, a, name, path in zones:
+            by_after.setdefault(after, []).append((name, path))
+        group = 'OpenXP 2 Leveling (%s)' % short
+        for after, items in by_after.items():
+            old_next = dict(chain)[after]
+            names = [n for n, _ in items]
+            # route guide -> first zone
+            lev = re.sub(r'(#name %s\n(?:#[^\n]*\n)*?)#next %s\n' % (re.escape(after), re.escape(old_next or '')),
+                         lambda m: m.group(1) + '#next %s\n' % names[0], lev, count=1)
+            for i, (name, path) in enumerate(items):
+                z = open(path, encoding='utf-8').read()
+                z = re.sub(r'^#group .*$', '#group ' + group, z, count=1, flags=re.M)
+                nxt = names[i + 1] if i + 1 < len(names) else old_next
+                z = re.sub(r'^#next .*\n', '', z, flags=re.M)
+                if nxt:
+                    z = re.sub(r'^(#name .*)$', lambda m: m.group(1) + '\n#next ' + nxt, z, count=1, flags=re.M)
+                open(path, 'w', encoding='utf-8', newline='\n').write(z)
+                stats['woven_zones'] += 1
+            print('%s: %s -> %s -> %s' % (fac, after, ' -> '.join(names), old_next))
+        open(lev_path, 'w', encoding='utf-8', newline='\n').write(lev)
+
 def openxp_version():
     toc = open(os.path.join(ADDONS, 'OpenXP', 'OpenXP.toc'), encoding='utf-8').read()
     m = re.search(r'^## Version:\s*(\S+)', toc, re.M)
@@ -244,7 +300,9 @@ if __name__ == '__main__':
     if os.path.isdir(DST):
         shutil.rmtree(DST)
     order = re.findall(r'file="([^"]+)"', open(os.path.join(SRC, 'Guides.xml')).read())
+    order = [f for f in order if os.path.basename(f.replace('\\', '/')) not in SKIP_FILES]
     done = [convert_file(os.path.join(SRC, f.replace('\\', '/'))) for f in order]
+    weave_new_zones()
     files = '\n'.join('Guides\\%s [AllowLoadGameType camelot]' % f.replace('/', '\\') for f in done)
     open(os.path.join(ADDON, 'ZQuest_OpenXP2.toc'), 'w', newline='\n').write(
         TOC.format(ver=oxp + '-zq', oxp=oxp, files=files))

@@ -15,9 +15,10 @@ RXPGuides.RegisterGuide([[
 #forever
 #version 1
 << Alliance
-#group OpenXP 2 New Zones (A)
+#group OpenXP 2 Leveling (A)
 #subgroup 54-60
 #name 54-60 Mount Hyjal
+#next 58-58 Eastern Plaguelands
 
 step
     >>Talk to |cRXP_FRIENDLY_Quintus Wainworth|r

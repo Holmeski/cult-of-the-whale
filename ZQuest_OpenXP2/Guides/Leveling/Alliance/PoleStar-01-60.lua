@@ -22690,7 +22690,7 @@ RXPGuides.RegisterGuide([[
 #group OpenXP 2 Leveling (A)
 #subgroup 40-50
 #name 40-43 Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
-#next 43-43 Badlands & The Hinterlands
+#next 36-47 Riverglades
 
 step
     >>Theramore
@@ -27541,7 +27541,7 @@ RXPGuides.RegisterGuide([[
 #group OpenXP 2 Leveling (A)
 #subgroup 50-60
 #name 56-58 Western Plaguelands, Eastern Plaguelands, Feralas, Un'Goro Crater & Silithus
-#next 58-58 Eastern Plaguelands
+#next 54-60 Mount Hyjal
 
 step
     >>Chillwind Camp

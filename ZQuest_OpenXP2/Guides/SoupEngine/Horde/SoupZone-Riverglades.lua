@@ -15,9 +15,10 @@ RXPGuides.RegisterGuide([[
 #forever
 #version 1
 << Horde
-#group OpenXP 2 New Zones (H)
+#group OpenXP 2 Leveling (H)
 #subgroup 37-46
 #name 37-46 Riverglades
+#next 41-45 Shen'dralas
 
 step
     >>Talk to |cRXP_FRIENDLY_Wharfmaster Whizzbuzz|r

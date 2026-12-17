@@ -21312,7 +21312,7 @@ RXPGuides.RegisterGuide([[
 #group OpenXP 2 Leveling (H)
 #subgroup 30-40
 #name 39-43 Stranglethorn Vale & Swamp of Sorrows
-#next 43-45 Feralas & Tanaris
+#next 37-46 Riverglades
 
 step
     >>Fly to |cRXP_PICK_Grom'gol|r
@@ -26630,7 +26630,7 @@ RXPGuides.RegisterGuide([[
 #group OpenXP 2 Leveling (H)
 #subgroup 50-60
 #name 56-57 Eastern Plaguelands, Winterspring & Tanaris
-#next 57-59 Silithus, Western Plaguelands & Eastern Plaguelands
+#next 55-60 Mount Hyjal
 
 step
     >>Eastern Plaguelands

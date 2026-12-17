@@ -15,9 +15,10 @@ RXPGuides.RegisterGuide([[
 #forever
 #version 1
 << Horde
-#group OpenXP 2 New Zones (H)
+#group OpenXP 2 Leveling (H)
 #subgroup 41-45
 #name 41-45 Shen'dralas
+#next 43-45 Feralas & Tanaris
 
 step
     >>Use the Shen'dralar Pylon

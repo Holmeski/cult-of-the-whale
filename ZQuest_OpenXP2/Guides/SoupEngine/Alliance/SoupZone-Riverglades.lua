@@ -15,9 +15,10 @@ RXPGuides.RegisterGuide([[
 #forever
 #version 1
 << Alliance
-#group OpenXP 2 New Zones (A)
+#group OpenXP 2 Leveling (A)
 #subgroup 36-47
 #name 36-47 Riverglades
+#next 41-45 Shen'dralas
 
 step
     >>Talk to |cRXP_FRIENDLY_Scout Bolain|r
